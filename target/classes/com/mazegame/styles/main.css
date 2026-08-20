@@ -1,0 +1,371 @@
+/*
+ * AI Maze Pathfinder — Dark Premium Theme v2
+ * ============================================
+ * Deep navy background, glassmorphism sidebar,
+ * vibrant accent colors, smooth transitions,
+ * completion overlay, status bar, hover effects.
+ */
+
+/* ============================
+   ROOT & GLOBAL
+   ============================ */
+.root-pane {
+    -fx-background-color: #0f0f1a;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ============================
+   SIDEBAR
+   ============================ */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #1a1a2e, #16162a);
+    -fx-border-color: #2a2a4a;
+    -fx-border-width: 0 1 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 20, 0, 4, 0);
+}
+
+.sidebar .viewport {
+    -fx-background-color: transparent;
+}
+
+.app-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.app-subtitle {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 11px;
+    -fx-font-weight: 400;
+}
+
+.separator {
+    -fx-background-color: transparent;
+    -fx-border-color: #2a2a4a;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 2 0;
+}
+
+/* Section labels */
+.section-label {
+    -fx-text-fill: #7c7c9e;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-padding: 2 0 1 0;
+}
+
+/* ============================
+   ALGORITHM INFO
+   ============================ */
+.algo-info {
+    -fx-text-fill: #a5b4fc;
+    -fx-font-size: 11px;
+    -fx-background-color: rgba(37, 37, 64, 0.6);
+    -fx-background-radius: 6;
+    -fx-padding: 8;
+    -fx-border-color: #3a3a5e;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+/* ============================
+   RADIO BUTTONS (Brush)
+   ============================ */
+.brush-radio {
+    -fx-text-fill: #c8c8e0;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.brush-radio .radio {
+    -fx-background-color: #252540;
+    -fx-border-color: #3a3a5e;
+    -fx-border-radius: 50;
+    -fx-background-radius: 50;
+    -fx-padding: 3;
+}
+
+.brush-radio:selected .radio {
+    -fx-border-color: #00d4aa;
+}
+
+.brush-radio:selected .dot {
+    -fx-background-color: #00d4aa;
+    -fx-background-radius: 50;
+}
+
+.brush-radio:hover {
+    -fx-text-fill: #ffffff;
+}
+
+/* ============================
+   SLIDER (Speed)
+   ============================ */
+.speed-label {
+    -fx-text-fill: #7c7c9e;
+    -fx-font-size: 10px;
+}
+
+.speed-slider .track {
+    -fx-background-color: #2a2a4a;
+    -fx-background-radius: 4;
+    -fx-pref-height: 6;
+}
+
+.speed-slider .thumb {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 80%, #00d4aa, #009e80);
+    -fx-background-radius: 50;
+    -fx-pref-width: 16;
+    -fx-pref-height: 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 212, 170, 0.5), 8, 0, 0, 0);
+}
+
+.speed-slider .thumb:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 212, 170, 0.8), 12, 0, 0, 0);
+}
+
+/* ============================
+   BUTTONS
+   ============================ */
+.action-btn {
+    -fx-background-color: linear-gradient(to right, #252540, #2a2a50);
+    -fx-text-fill: #c8c8e0;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 9 14;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #3a3a5e;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.action-btn:hover {
+    -fx-background-color: linear-gradient(to right, #2e2e55, #35356a);
+    -fx-border-color: #00d4aa;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 212, 170, 0.3), 10, 0, 0, 0);
+}
+
+.action-btn:pressed {
+    -fx-background-color: #1a1a35;
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.4), 6, 0, 0, 2);
+}
+
+.action-btn:disabled {
+    -fx-opacity: 0.4;
+}
+
+/* Run Button — special green accent */
+.run-btn {
+    -fx-background-color: linear-gradient(to right, #059669, #10b981);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #34d399;
+}
+
+.run-btn:hover {
+    -fx-background-color: linear-gradient(to right, #10b981, #34d399);
+    -fx-border-color: #6ee7b7;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.5), 14, 0, 0, 0);
+}
+
+/* Reset Button — red accent */
+.reset-btn {
+    -fx-border-color: #dc2626;
+}
+
+.reset-btn:hover {
+    -fx-background-color: linear-gradient(to right, #7f1d1d, #991b1b);
+    -fx-border-color: #ef4444;
+    -fx-text-fill: #fca5a5;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.4), 10, 0, 0, 0);
+}
+
+/* ============================
+   METRICS PANEL
+   ============================ */
+.metrics-panel {
+    -fx-background-color: rgba(37, 37, 64, 0.7);
+    -fx-background-radius: 8;
+    -fx-border-color: #3a3a5e;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+}
+
+.metric-label {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 11px;
+}
+
+.metric-value {
+    -fx-text-fill: #00d4aa;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+/* ============================
+   LEGEND PANEL
+   ============================ */
+.legend-panel {
+    -fx-background-color: rgba(37, 37, 64, 0.5);
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+}
+
+.legend-text {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 10px;
+}
+
+/* ============================
+   INSTRUCTIONS
+   ============================ */
+.instructions-label {
+    -fx-text-fill: #5a5a7a;
+    -fx-font-size: 10px;
+    -fx-padding: 2 0 0 0;
+}
+
+/* ============================
+   CANVAS CONTAINER
+   ============================ */
+.canvas-container {
+    -fx-background-color: #0f0f1a;
+    -fx-padding: 16;
+}
+
+/* ============================
+   STATUS BAR
+   ============================ */
+.status-bar {
+    -fx-background-color: #12121f;
+    -fx-border-color: #2a2a4a;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-text {
+    -fx-text-fill: #7c7c9e;
+    -fx-font-size: 11px;
+}
+
+/* ============================
+   COMPLETION OVERLAY
+   ============================ */
+.completion-overlay {
+    -fx-background-color: rgba(15, 15, 26, 0.92);
+    -fx-background-radius: 16;
+    -fx-border-color: #3a3a5e;
+    -fx-border-radius: 16;
+    -fx-border-width: 2;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 212, 170, 0.3), 30, 0, 0, 0);
+}
+
+.completion-success {
+    -fx-text-fill: #10b981;
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+}
+
+.completion-failure {
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+}
+
+.completion-stats {
+    -fx-text-fill: #c8c8e0;
+    -fx-font-size: 13px;
+}
+
+/* ============================
+   SCROLLBAR
+   ============================ */
+.scroll-bar {
+    -fx-background-color: #1a1a2e;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #3a3a5e;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #5a5a8e;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+/* ============================
+   TOOLTIP
+   ============================ */
+.tooltip {
+    -fx-background-color: #252540;
+    -fx-text-fill: #e0e0f0;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6;
+    -fx-border-color: #3a3a5e;
+    -fx-border-radius: 6;
+    -fx-padding: 6 10;
+}
+
+/* ============================
+   COMBO BOX (Algorithm Selector)
+   ============================ */
+.combo-box {
+    -fx-background-color: #252540;
+    -fx-border-color: #3a3a5e;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #c8c8e0;
+    -fx-background-color: transparent;
+    -fx-padding: 6 10;
+}
+
+.combo-box:hover {
+    -fx-border-color: #5a5a8e;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #252540;
+    -fx-border-color: #3a3a5e;
+    -fx-border-width: 1;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: #c8c8e0;
+    -fx-background-color: #252540;
+    -fx-padding: 6 10;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #3a3a5e;
+    -fx-text-fill: #ffffff;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #c8c8e0;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
